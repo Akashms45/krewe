@@ -31,7 +31,14 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.local
 .env*.local
+!.env.example
+
+# IDE / OS
+.vscode/*.log
+Thumbs.db
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +48,6 @@ example
 # generated native folders
 /ios
 /android
+
+# temporary design reference export
+/design-ref

@@ -1,0 +1,70 @@
+export const kreweColors = {
+  violet: '#6340F5',
+  violetSoft: '#E8DFFF',
+  violetMid: '#D9D0FF',
+  ink: '#17132B',
+  canvas: '#FAF9FD',
+  stage: '#E8E5ED',
+  white: '#FFFFFF',
+  lime: '#CBFF72',
+  coral: '#FF8F7D',
+  pink: '#FFE2EA',
+  pinkDeep: '#FFCFDE',
+  mint: '#DFF5EC',
+  mintAccent: '#45C486',
+  mintDark: '#1D7758',
+  mintText: '#347E5D',
+  butter: '#FFF0CE',
+  butterText: '#9A6A12',
+  sky: '#DFEDFF',
+  skyDeep: '#CBE1FF',
+  skyText: '#356AA8',
+  olive: '#E8F3D8',
+  danger: '#BF3C57',
+  dangerBg: '#FFE8EC',
+  muted: '#5F5B72',
+  muted2: '#777287',
+  muted3: '#888399',
+  muted4: '#9994A6',
+  muted5: '#AAA5B5',
+  line: '#E2DEE9',
+  lineLight: '#ECE9F0',
+  lineStrong: '#DCD8E6',
+  chipBg: '#EEECF2',
+  inputBg: '#F3F1F6',
+  barDark: '#403B51',
+} as const;
+
+export const colors = {
+  primary: {
+    DEFAULT: kreweColors.violet,
+    light: kreweColors.violetSoft,
+    dark: '#4E2DE0',
+  },
+  surface: {
+    DEFAULT: kreweColors.white,
+    muted: kreweColors.canvas,
+    dark: kreweColors.ink,
+    darkMuted: '#1E293B',
+  },
+  border: {
+    DEFAULT: kreweColors.line,
+    dark: '#334155',
+  },
+  content: {
+    DEFAULT: kreweColors.ink,
+    secondary: kreweColors.muted,
+    muted: kreweColors.muted2,
+    inverse: kreweColors.canvas,
+  },
+  status: {
+    success: kreweColors.mintAccent,
+    warning: kreweColors.butterText,
+    error: kreweColors.danger,
+    info: kreweColors.skyText,
+  },
+  krewe: kreweColors,
+} as const;
+
+export type AppColors = typeof colors;
+export type KreweColors = typeof kreweColors;
