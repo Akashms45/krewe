@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import {
   FormField,
   KreweHeader,
   KreweIcon,
+  KreweImage,
   KreweShell,
   KreweText,
   PrimaryButton,
@@ -41,7 +42,7 @@ export function ReviewScreen() {
           style={{ backgroundColor: creator.color }}
         >
           {creator.hasPhoto ? (
-            <Image source={ANANYA_IMAGE} style={{ width: 88, height: 88 }} resizeMode="cover" />
+            <KreweImage source={ANANYA_IMAGE} style={{ width: 88, height: 88 }} />
           ) : (
             <KreweText weight="extrabold" className="text-[28px] text-krewe-violet">
               {creator.initials}
@@ -51,10 +52,16 @@ export function ReviewScreen() {
         <KreweText className="mb-1 mt-3.5 text-[11px] text-krewe-muted2">
           How was it working with
         </KreweText>
-        <KreweText weight="extrabold" className="text-[30px]">
+        <KreweText
+          weight="extrabold"
+          className="text-center text-[30px]"
+          numberOfLines={2}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+        >
           {creator.name.split(' ')[0]}?
         </KreweText>
-        <KreweText className="mt-1 text-[8px] text-krewe-muted4">
+        <KreweText className="mt-1 text-[10px] text-krewe-muted4">
           Summer Edit · Completed 12 Jun
         </KreweText>
       </View>

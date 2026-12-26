@@ -1,5 +1,5 @@
 import { Redirect } from 'expo-router';
 
 export default function IndexRoute() {
-  return <Redirect href={{ pathname: '/[screen]', params: { screen: 'welcome' } }} />;
+  return <Redirect href={{ pathname: '/[screen]', params: { screen: 'splash' } }} />;
 }

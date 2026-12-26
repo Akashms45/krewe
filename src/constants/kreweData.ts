@@ -1,6 +1,6 @@
-import { type ImageSourcePropType } from 'react-native';
+import { type ImageProps } from 'expo-image';
 
-export const ANANYA_IMAGE: ImageSourcePropType = require('../../assets/images/ananya-creator.png');
+export const ANANYA_IMAGE: ImageProps['source'] = require('../../assets/images/ananya-creator.png');
 
 export interface CreatorItem {
   name: string;
@@ -138,30 +138,36 @@ export const screenPaths: ScreenPath[] = [
 
 export const onboardingSlides = {
   'onboarding-1': {
-    n: '01',
-    titleStart: 'Find creators\nwho ',
-    titleAccent: 'get it.',
-    text: 'Search by niche, city, language and budget. No endless scrolling.',
+    step: '01 / 03',
+    cardTitle: 'Find.',
+    title: 'Find your people.',
+    text: 'Discover independent creators across India, from your city to the next.',
+    cta: 'Continue',
     next: 'onboarding-2' as ScreenPath,
-    bg: '#E8DFFF',
+    bg: '#EBE6FF',
     activeIndex: 0,
+    showSkip: true,
   },
   'onboarding-2': {
-    n: '02',
-    titleStart: 'Your work deserves\n',
-    titleAccent: 'a spotlight.',
-    text: 'Publish your profile instantly and show the world what you make.',
+    step: '02 / 03',
+    cardTitle: 'Create.',
+    title: 'Show your work.',
+    text: 'Give your best work a home. Publish your creator profile whenever you’re ready.',
+    cta: 'Continue',
     next: 'onboarding-3' as ScreenPath,
-    bg: '#DFF5EC',
+    bg: '#E4F78B',
     activeIndex: 1,
+    showSkip: true,
   },
   'onboarding-3': {
-    n: '03',
-    titleStart: 'One account.\n',
-    titleAccent: 'Every side of you.',
-    text: 'Hire today, create tomorrow. Switch naturally without switching profiles.',
+    step: '03 / 03',
+    cardTitle: 'Connect.',
+    title: 'Make it happen.',
+    text: 'Start a conversation, agree on a brief, and make something together.',
+    cta: 'Continue',
     next: 'welcome' as ScreenPath,
-    bg: '#FFF0CE',
+    bg: '#FCDFE5',
     activeIndex: 2,
+    showSkip: false,
   },
 } as const;

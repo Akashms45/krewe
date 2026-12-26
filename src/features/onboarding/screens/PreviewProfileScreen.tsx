@@ -1,8 +1,9 @@
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import {
   Chip,
   KreweHeader,
+  KreweImage,
   KreweShell,
   KreweText,
   PrimaryButton,
@@ -15,6 +16,8 @@ import { goToScreen } from '@/utils/navigation';
 
 export function PreviewProfileScreen() {
   const dispatch = useAppDispatch();
+  const { width } = useWindowDimensions();
+  const heroHeight = Math.min(295, Math.max(225, Math.round(width * 0.72)));
   const profile = useAppSelector((state) => state.krewe.profile);
   const formattedRate = `₹${Number(profile.rate || 4500).toLocaleString('en-IN')}`;
 
@@ -44,17 +47,29 @@ export function PreviewProfileScreen() {
       />
       <ProgressBar step={5} />
 
-      <View className="relative mx-6 h-[285px] overflow-hidden rounded-[26px]">
-        <Image source={ANANYA_IMAGE} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-        <View className="absolute bottom-0 left-0 right-0 top-[45%] bg-[#17132B]/60" />
-        <View className="absolute bottom-6 left-6 right-6 z-10">
-          <KreweText weight="extrabold" className="text-[9px] tracking-[1.3px] text-white">
+      <View className="relative mx-6 overflow-hidden rounded-[26px]" style={{ height: heroHeight }}>
+        <KreweImage source={ANANYA_IMAGE} fill position={{ top: '12%', left: '50%' }} />
+        <View
+          className="absolute bottom-0 left-0 right-0 z-10 px-6 pb-5 pt-4"
+          style={{ backgroundColor: 'rgba(23, 19, 43, 0.56)' }}
+        >
+          <KreweText
+            weight="extrabold"
+            className="text-[11px] tracking-[1.3px] text-white"
+            numberOfLines={1}
+          >
             {(profile.creatorTypes[0] ?? 'UGC CREATOR').toUpperCase()}
           </KreweText>
-          <KreweText weight="extrabold" className="mt-1.5 text-[32px] tracking-[-1px] text-white">
+          <KreweText
+            weight="extrabold"
+            className="mt-1 text-[28px] tracking-[-1px] text-white"
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+          >
             {profile.name}
           </KreweText>
-          <KreweText className="mt-0.5 text-[11px] text-white/80">
+          <KreweText className="mt-0.5 text-[11px] text-white/80" numberOfLines={1}>
             {profile.handle} · {profile.city.split(',')[0]}
           </KreweText>
         </View>
@@ -69,13 +84,21 @@ export function PreviewProfileScreen() {
           ].map(([value, label], idx) => (
             <View
               key={label}
-              className="flex-1 items-center"
+              className="min-w-0 flex-1 items-center px-1"
               style={idx < 2 ? { borderRightWidth: 1, borderRightColor: '#E1DDE8' } : undefined}
             >
-              <KreweText weight="extrabold" className="text-[16px]">
+              <KreweText
+                weight="extrabold"
+                className="text-[16px]"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.78}
+              >
                 {value}
               </KreweText>
-              <KreweText className="mt-[3px] text-[8px] text-krewe-muted2">{label}</KreweText>
+              <KreweText className="mt-[3px] text-[10px] text-krewe-muted2" numberOfLines={1}>
+                {label}
+              </KreweText>
             </View>
           ))}
         </View>

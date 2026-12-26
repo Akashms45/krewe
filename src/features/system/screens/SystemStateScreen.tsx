@@ -89,22 +89,22 @@ export function SystemStateScreen({ type }: { type: 'empty' | 'loading' | 'error
   return (
     <KreweShell>
       <KreweHeader title={current.headerTitle} />
-      <View className="items-center px-9 pt-[110px]">
+      <View className="items-center px-8 pt-[72px]">
         <View
           className="mb-6 h-[85px] w-[85px] items-center justify-center rounded-[27px]"
           style={{ backgroundColor: current.iconBg, transform: [{ rotate: '-5deg' }] }}
         >
           <KreweIcon name={current.icon} size={34} color={current.iconColor} />
         </View>
-        <KreweText weight="extrabold" className="text-[28px]">
+        <KreweText weight="extrabold" className="text-center text-[28px]">
           {current.title}
         </KreweText>
-        <KreweText className="mb-6 mt-3 text-center text-[11px] leading-[18px] text-krewe-muted">
+        <KreweText className="mb-6 mt-3 text-center text-[11px] leading-[21px] text-krewe-muted">
           {current.text}
         </KreweText>
         <PrimaryButton to={current.to}>{current.cta}</PrimaryButton>
         <Pressable onPress={() => goToScreen('all-screens')} className="mt-[15px] py-2">
-          <KreweText weight="extrabold" className="text-[9px] text-krewe-muted2">
+          <KreweText weight="extrabold" className="text-[11px] text-krewe-muted2">
             View all screens
           </KreweText>
         </Pressable>

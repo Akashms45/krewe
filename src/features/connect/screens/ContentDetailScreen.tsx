@@ -1,5 +1,12 @@
-import { Image, Pressable, View } from 'react-native';
-import { Eyebrow, KreweIcon, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
+import { Pressable, useWindowDimensions, View } from 'react-native';
+import {
+  Eyebrow,
+  KreweIcon,
+  KreweImage,
+  KreweShell,
+  KreweText,
+  PrimaryButton,
+} from '@/components/krewe';
 import { ANANYA_IMAGE } from '@/constants';
 import {
   selectCreator,
@@ -19,6 +26,8 @@ function formatCount(num: number): string {
 
 export function ContentDetailScreen() {
   const dispatch = useAppDispatch();
+  const { width, height } = useWindowDimensions();
+  const heroHeight = Math.min(445, Math.max(300, Math.round(Math.min(height * 0.5, width * 1.05))));
   const posts = useAppSelector((state) => state.krewe.posts);
   const selectedPostId = useAppSelector((state) => state.krewe.selectedPostId);
   const creators = useAppSelector((state) => state.krewe.creators);
@@ -33,15 +42,11 @@ export function ContentDetailScreen() {
   return (
     <KreweShell>
       <View
-        className="relative h-[445px] items-center justify-center"
-        style={{ backgroundColor: post.bg }}
+        className="relative items-center justify-center"
+        style={{ backgroundColor: post.bg, height: heroHeight }}
       >
         {post.hasPhoto ? (
-          <Image
-            source={ANANYA_IMAGE}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
-          />
+          <KreweImage source={ANANYA_IMAGE} />
         ) : (
           <KreweText weight="extrabold" className="text-[42px] text-krewe-ink/30">
             {post.label}
@@ -77,7 +82,7 @@ export function ContentDetailScreen() {
         </Pressable>
 
         <View className="absolute bottom-[18px] right-[18px] z-10 rounded-full bg-krewe-ink px-2.5 py-[7px]">
-          <KreweText weight="bold" className="text-[9px] text-white">
+          <KreweText weight="bold" className="text-[11px] text-white">
             1 / 4
           </KreweText>
         </View>
@@ -92,40 +97,41 @@ export function ContentDetailScreen() {
           {post.title}
         </KreweText>
 
-        <View className="flex-row items-center border-y border-krewe-line py-[13px]">
+        <View className="flex-row items-center gap-2 border-y border-krewe-line py-[13px]">
           <View
-            className="h-[42px] w-[42px] items-center justify-center overflow-hidden rounded-full"
+            className="h-[42px] w-[42px] shrink-0 items-center justify-center overflow-hidden rounded-full"
             style={{ backgroundColor: creator.color }}
           >
             {creator.hasPhoto ? (
-              <Image source={ANANYA_IMAGE} style={{ width: 42, height: 42 }} resizeMode="cover" />
+              <KreweImage source={ANANYA_IMAGE} style={{ width: 42, height: 42 }} />
             ) : (
               <KreweText weight="extrabold" className="text-[12px] text-krewe-violet">
                 {creator.initials}
               </KreweText>
             )}
           </View>
-          <View className="ml-2.5 flex-1">
-            <KreweText weight="extrabold" className="text-[11px]">
+          <View className="min-w-0 flex-1 pr-1">
+            <KreweText weight="extrabold" className="text-[11px]" numberOfLines={1}>
               {creator.name}
             </KreweText>
-            <KreweText className="mt-[3px] text-[9px] text-krewe-muted2">
+            <KreweText className="mt-[3px] text-[11px] text-krewe-muted2" numberOfLines={1}>
               {creator.handle}
             </KreweText>
           </View>
           <Pressable
+            className="shrink-0"
             onPress={() => {
               dispatch(selectCreator(creator.id));
               goToScreen('creator');
             }}
           >
-            <KreweText weight="extrabold" className="text-[9px] text-krewe-violet">
+            <KreweText weight="extrabold" className="text-[11px] text-krewe-violet">
               View profile
             </KreweText>
           </Pressable>
         </View>
 
-        <KreweText className="mt-4 text-[11px] leading-[18px] text-krewe-muted">
+        <KreweText className="mt-4 text-[11px] leading-[21px] text-krewe-muted">
           {post.caption}
         </KreweText>
 

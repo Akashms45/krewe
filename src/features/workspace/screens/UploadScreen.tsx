@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
-
+import { Pressable, View } from 'react-native';
 import {
   FormField,
   KreweHeader,
   KreweIcon,
+  KreweImage,
   KreweShell,
   KreweText,
   PrimaryButton,
@@ -79,15 +79,11 @@ export function UploadScreen() {
             }),
           );
         }}
-        className="mx-6 mb-[19px] mt-1.5 h-[215px] items-center justify-center overflow-hidden rounded-[26px] border-[1.5px] border-dashed border-[#C9C4D5]"
+        className="mx-6 mb-[19px] mt-1.5 min-h-[196px] items-center justify-center overflow-hidden rounded-[26px] border-[1.5px] border-dashed border-[#C9C4D5] px-4 py-6"
       >
         {hasMedia ? (
           <View className="relative h-full w-full">
-            <Image
-              source={ANANYA_IMAGE}
-              style={{ width: '100%', height: '100%' }}
-              resizeMode="cover"
-            />
+            <KreweImage source={ANANYA_IMAGE} />
             <View className="absolute bottom-3 right-3 rounded-full bg-krewe-ink/85 px-3 py-1.5">
               <KreweText weight="bold" className="text-[10px] text-white">
                 Tap to remove
@@ -102,7 +98,7 @@ export function UploadScreen() {
             <KreweText weight="extrabold" className="mb-[3px] mt-[13px] text-[15px]">
               Add photos or video
             </KreweText>
-            <KreweText className="mb-2 text-[8px] text-[#888394]">
+            <KreweText className="mb-2 text-[10px] text-[#888394]">
               Up to 6 items · 60 sec max
             </KreweText>
             <KreweText weight="extrabold" className="text-[10px] text-krewe-violet">

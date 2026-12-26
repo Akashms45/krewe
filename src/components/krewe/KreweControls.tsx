@@ -14,7 +14,7 @@ import { cn } from '@/utils';
 import { KreweText } from './KreweText';
 
 const noWebOutline = Platform.select<TextStyle>({
-  web: { outlineWidth: 0 } as unknown as TextStyle,
+  web: { outlineStyle: 'none', outlineWidth: 0 } as unknown as TextStyle,
   default: {},
 });
 
@@ -47,8 +47,8 @@ export function Eyebrow({
   return (
     <KreweText
       weight="extrabold"
-      className={cn('mb-2.5 text-[10px] tracking-[1.5px]', className)}
-      style={{ color }}
+      className={cn('mb-2.5 text-[10px] tracking-[1.4px]', className)}
+      style={{ color, lineHeight: 14 }}
     >
       {children}
     </KreweText>
@@ -65,7 +65,7 @@ export function Chip({ label, active = false, onPress }: ChipProps) {
   return (
     <Pressable
       onPress={onPress}
-      className="min-h-[40px] items-center justify-center rounded-full border px-[15px] active:opacity-80"
+      className="min-h-[40px] items-center justify-center rounded-full border px-4 active:opacity-80"
       style={{
         backgroundColor: active ? kreweColors.violet : kreweColors.white,
         borderColor: active ? kreweColors.violet : '#DDD9E5',
@@ -73,8 +73,11 @@ export function Chip({ label, active = false, onPress }: ChipProps) {
     >
       <KreweText
         weight="bold"
-        className="text-[11px]"
-        style={{ color: active ? kreweColors.white : kreweColors.muted }}
+        className="text-[12px] tracking-[-0.1px]"
+        style={{
+          lineHeight: 16,
+          color: active ? kreweColors.white : kreweColors.muted,
+        }}
       >
         {label}
       </KreweText>
@@ -99,16 +102,14 @@ export function FormField({
   return (
     <View>
       <View
-        className={cn(
-          'min-h-[59px] rounded-[17px] border bg-white px-[15px] py-[11px]',
-          containerClassName,
-        )}
+        className={cn('min-h-[62px] rounded-[17px] border bg-white px-4 py-3', containerClassName)}
         style={{ borderColor: error ? kreweColors.danger : '#E1DDE8' }}
       >
         {label ? (
           <KreweText
             weight="extrabold"
-            className="mb-1.5 text-[8px] tracking-[1px] text-krewe-muted2"
+            className="mb-1.5 text-[10px] tracking-[0.9px] text-krewe-muted2"
+            style={{ lineHeight: 13 }}
           >
             {label}
           </KreweText>
@@ -117,12 +118,14 @@ export function FormField({
           multiline={multiline}
           textAlignVertical={multiline ? 'top' : 'center'}
           placeholderTextColor="#9C97A9"
-          className="p-0 text-[13px] text-krewe-ink"
+          selectionColor={kreweColors.violet}
+          underlineColorAndroid="transparent"
+          className="p-0 text-[14px] text-krewe-ink"
           style={[
             {
-              fontFamily: fontFamily.bold,
-              minHeight: multiline ? 78 : 22,
-              lineHeight: multiline ? 19 : undefined,
+              fontFamily: fontFamily.semibold,
+              minHeight: multiline ? 82 : 22,
+              lineHeight: multiline ? 20 : 20,
             },
             noWebOutline,
             style,
@@ -131,7 +134,11 @@ export function FormField({
         />
       </View>
       {error ? (
-        <KreweText weight="semibold" className="ml-2 mt-1 text-[10px] text-krewe-danger">
+        <KreweText
+          weight="semibold"
+          className="ml-2 mt-1 text-[11px] text-krewe-danger"
+          style={{ lineHeight: 15 }}
+        >
           {error}
         </KreweText>
       ) : null}
@@ -147,14 +154,14 @@ export interface SegmentedControlProps {
 
 export function SegmentedControl({ options, activeIndex, onChange }: SegmentedControlProps) {
   return (
-    <View className="mx-6 mb-[17px] mt-1 flex-row rounded-full bg-krewe-chipBg p-1">
+    <View className="mx-6 mb-4 mt-1 flex-row rounded-full bg-krewe-chipBg p-1">
       {options.map((option, index) => {
         const isActive = index === activeIndex;
         return (
           <Pressable
             key={option}
             onPress={() => onChange(index)}
-            className="min-h-[36px] flex-1 items-center justify-center rounded-full"
+            className="min-h-[38px] min-w-0 flex-1 items-center justify-center rounded-full"
             style={
               isActive
                 ? {
@@ -169,9 +176,15 @@ export function SegmentedControl({ options, activeIndex, onChange }: SegmentedCo
             }
           >
             <KreweText
-              weight="extrabold"
-              className="text-[9px]"
-              style={{ color: isActive ? kreweColors.ink : kreweColors.muted2 }}
+              weight="bold"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.82}
+              className="px-2 text-center text-[11px] tracking-[-0.1px]"
+              style={{
+                lineHeight: 14,
+                color: isActive ? kreweColors.ink : kreweColors.muted2,
+              }}
             >
               {option}
             </KreweText>
@@ -197,27 +210,31 @@ export function ToggleRow({
 }) {
   return (
     <View
-      className="min-h-[53px] flex-row items-center justify-between px-3.5 py-2"
+      className="min-h-[56px] flex-row items-center justify-between px-4 py-2.5"
       style={
         borderBottom
           ? { borderBottomWidth: 1, borderBottomColor: kreweColors.lineLight }
           : undefined
       }
     >
-      <View className="flex-1 pr-3">
-        <KreweText weight="bold" className="text-[11px]">
+      <View className="min-w-0 flex-1 pr-3">
+        <KreweText weight="bold" className="text-[13px]" style={{ lineHeight: 18 }}>
           {label}
         </KreweText>
         {subtitle ? (
-          <KreweText className="mt-0.5 text-[9px] text-krewe-muted2">{subtitle}</KreweText>
+          <KreweText className="mt-0.5 text-[11px] text-krewe-muted2" style={{ lineHeight: 15 }}>
+            {subtitle}
+          </KreweText>
         ) : null}
       </View>
-      <Switch
-        value={value}
-        onValueChange={onValueChange}
-        trackColor={{ false: '#DDD9E5', true: kreweColors.violetSoft }}
-        thumbColor={value ? kreweColors.violet : '#FFFFFF'}
-      />
+      <View className="shrink-0">
+        <Switch
+          value={value}
+          onValueChange={onValueChange}
+          trackColor={{ false: '#DDD9E5', true: kreweColors.violetSoft }}
+          thumbColor={value ? kreweColors.violet : '#FFFFFF'}
+        />
+      </View>
     </View>
   );
 }

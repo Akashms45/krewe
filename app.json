@@ -33,6 +33,13 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Krewe to access your photos and videos to share them in messages.",
+          "cameraPermission": "Allow Krewe to use your camera to take photos and share them in messages."
+        }
       ]
     ],
     "experiments": {

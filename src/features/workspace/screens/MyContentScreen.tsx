@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import {
   KreweHeader,
   KreweIcon,
+  KreweImage,
   KreweShell,
   KreweText,
   SegmentedControl,
@@ -50,23 +51,36 @@ export function MyContentScreen() {
               dispatch(selectPost(item.id));
               goToScreen('content');
             }}
-            className="relative h-[220px] w-[48.4%] justify-end overflow-hidden rounded-[22px] p-[13px]"
+            className="relative h-[210px] w-[48%] min-w-0 justify-end overflow-hidden rounded-[22px]"
             style={{ backgroundColor: item.bg }}
           >
             {item.hasPhoto ? (
-              <Image
-                source={ANANYA_IMAGE}
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                resizeMode="cover"
-              />
+              <KreweImage source={ANANYA_IMAGE} fill position={{ top: '12%', left: '50%' }} />
             ) : null}
-            <View className="absolute bottom-0 left-0 right-0 top-1/2 bg-[#17132B]/60" />
-            <KreweText weight="extrabold" className="z-10 text-[12px] text-white" numberOfLines={1}>
-              {item.label}
-            </KreweText>
-            <KreweText className="z-10 mt-1 text-[8px] text-white/75" numberOfLines={1}>
-              {item.status === 'draft' ? 'Draft' : `${item.views} views`}
-            </KreweText>
+            <View
+              className="relative z-10 px-[13px] pb-[13px] pt-2.5"
+              style={{
+                backgroundColor: item.hasPhoto
+                  ? 'rgba(23, 19, 43, 0.56)'
+                  : 'rgba(23, 19, 43, 0.14)',
+              }}
+            >
+              <KreweText
+                weight="extrabold"
+                className="text-[12px]"
+                style={{ color: item.hasPhoto ? '#FFFFFF' : '#17132B' }}
+                numberOfLines={1}
+              >
+                {item.label}
+              </KreweText>
+              <KreweText
+                className="mt-1 text-[10px]"
+                style={{ color: item.hasPhoto ? 'rgba(255, 255, 255, 0.8)' : '#3E3852' }}
+                numberOfLines={1}
+              >
+                {item.status === 'draft' ? 'Draft' : `${item.views} views`}
+              </KreweText>
+            </View>
           </Pressable>
         ))}
       </View>

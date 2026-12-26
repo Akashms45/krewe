@@ -1,6 +1,13 @@
 import { useState } from 'react';
-import { Image, View } from 'react-native';
-import { FormField, KreweHeader, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
+import { View } from 'react-native';
+import {
+  FormField,
+  KreweHeader,
+  KreweImage,
+  KreweShell,
+  KreweText,
+  PrimaryButton,
+} from '@/components/krewe';
 import { ANANYA_IMAGE } from '@/constants';
 import { sendEnquiry, showToast, useAppDispatch, useAppSelector } from '@/store';
 
@@ -45,25 +52,25 @@ export function EnquiryScreen() {
 
       <View className="mx-6 mb-5 flex-row items-center rounded-[22px] bg-krewe-violetSoft p-3.5">
         <View
-          className="h-[57px] w-[57px] items-center justify-center overflow-hidden rounded-[17px]"
+          className="h-[57px] w-[57px] shrink-0 items-center justify-center overflow-hidden rounded-[17px]"
           style={{ backgroundColor: creator.color }}
         >
           {creator.hasPhoto ? (
-            <Image source={ANANYA_IMAGE} style={{ width: 57, height: 57 }} resizeMode="cover" />
+            <KreweImage source={ANANYA_IMAGE} style={{ width: 57, height: 57 }} />
           ) : (
             <KreweText weight="extrabold" className="text-[16px] text-krewe-violet">
               {creator.initials}
             </KreweText>
           )}
         </View>
-        <View className="ml-3 flex-1">
-          <KreweText weight="extrabold" className="text-[8px] text-krewe-violet">
+        <View className="ml-3 min-w-0 flex-1">
+          <KreweText weight="extrabold" className="text-[10px] text-krewe-violet" numberOfLines={1}>
             ENQUIRY TO
           </KreweText>
-          <KreweText weight="extrabold" className="mt-1 text-[13px]">
+          <KreweText weight="extrabold" className="mt-1 text-[13px]" numberOfLines={1}>
             {creator.name}
           </KreweText>
-          <KreweText className="mt-[3px] text-[8px] text-krewe-muted">
+          <KreweText className="mt-[3px] text-[10px] text-krewe-muted" numberOfLines={1}>
             {creator.replyTime}
           </KreweText>
         </View>

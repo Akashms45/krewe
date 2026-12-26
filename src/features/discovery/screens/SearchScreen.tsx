@@ -17,7 +17,7 @@ import {
   type CreatorProfile,
   type FilterState,
 } from '@/store';
-import { fontFamily } from '@/theme';
+import { fontFamily, kreweColors } from '@/theme';
 import { goToScreen } from '@/utils/navigation';
 function filterCreators(
   list: CreatorProfile[],
@@ -99,11 +99,11 @@ export function SearchScreen() {
             onPress={() => goToScreen('filters')}
             className="min-h-[38px] flex-row items-center gap-[5px] rounded-full bg-krewe-ink px-[11px]"
           >
-            <KreweText weight="extrabold" className="text-[9px] text-white">
+            <KreweText weight="extrabold" className="text-[11px] text-white">
               Filters
             </KreweText>
             <View className="h-[18px] w-[18px] items-center justify-center rounded-full bg-krewe-violet">
-              <KreweText weight="extrabold" className="text-[9px] text-white">
+              <KreweText weight="extrabold" className="text-[11px] text-white">
                 {activeFilterCount}
               </KreweText>
             </View>
@@ -112,17 +112,21 @@ export function SearchScreen() {
       />
 
       <View className="mx-6 mt-[3px] h-[52px] flex-row items-center gap-2.5 rounded-full border border-[#DFDBE7] bg-white px-[17px]">
-        <KreweIcon name="search" size={18} color="#9590A2" />
+        <View className="shrink-0">
+          <KreweIcon name="search" size={18} color="#9590A2" />
+        </View>
         <TextInput
           value={query}
           onChangeText={(text) => dispatch(setSearchQuery(text))}
           placeholder="Search creators, niches, cities..."
           placeholderTextColor="#9590A2"
-          className="flex-1 p-0 text-[12px] text-krewe-ink"
+          selectionColor={kreweColors.violet}
+          underlineColorAndroid="transparent"
+          className="min-w-0 flex-1 p-0 text-[14px] text-krewe-ink"
           style={[
             { fontFamily: fontFamily.medium },
             Platform.select<TextStyle>({
-              web: { outlineWidth: 0 } as unknown as TextStyle,
+              web: { outlineStyle: 'none', outlineWidth: 0 } as unknown as TextStyle,
               default: {},
             }),
           ]}
@@ -134,26 +138,40 @@ export function SearchScreen() {
         ) : null}
       </View>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: 4, gap: 8 }}
-      >
-        {chips.map((label) => (
-          <Chip
-            key={label}
-            label={label}
-            active={selectedChip === label}
-            onPress={() => dispatch(setActiveSearchChip(label))}
-          />
-        ))}
-      </ScrollView>
+      <View className="mt-3 h-[44px]">
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={{ flexGrow: 0, flexShrink: 0 }}
+          contentContainerStyle={{
+            paddingHorizontal: 24,
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          {chips.map((label) => (
+            <Chip
+              key={label}
+              label={label}
+              active={selectedChip === label}
+              onPress={() => dispatch(setActiveSearchChip(label))}
+            />
+          ))}
+        </ScrollView>
+      </View>
 
-      <View className="flex-row justify-between px-6 pb-3 pt-[17px]">
-        <KreweText weight="extrabold" className="text-[10px]">
+      <View className="flex-row items-center justify-between gap-2 px-6 pb-3 pt-4">
+        <KreweText
+          weight="extrabold"
+          className="min-w-0 flex-1 text-[12px]"
+          style={{ lineHeight: 16 }}
+          numberOfLines={1}
+        >
           {displayList.length} {displayList.length === 1 ? 'creator' : 'creators'}
         </KreweText>
-        <KreweText className="text-[10px] text-krewe-muted2">Best match ↓</KreweText>
+        <KreweText className="shrink-0 text-[11px] text-krewe-muted2" style={{ lineHeight: 16 }}>
+          Best match
+        </KreweText>
       </View>
 
       {displayList.length === 0 ? (

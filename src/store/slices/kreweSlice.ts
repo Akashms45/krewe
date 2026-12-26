@@ -45,6 +45,9 @@ export interface ChatMessage {
   mine: boolean;
   text: string;
   fileSize?: string;
+  attachmentType?: 'image' | 'video' | 'document';
+  attachmentUri?: string;
+  attachmentName?: string;
   sentAt: string;
 }
 
@@ -472,7 +475,7 @@ export const defaultFilters: FilterState = {
 
 const initialState: KreweState = {
   phone: '98765 43210',
-  expectedOtp: '482016',
+  expectedOtp: '123456',
   isAuthenticated: false,
   intent: null,
   profile: {
@@ -514,6 +517,8 @@ const initialState: KreweState = {
   toast: null,
   profileViews: 1284,
 };
+
+let msgSeq = 0;
 
 const kreweSlice = createSlice({
   name: 'krewe',
@@ -656,16 +661,28 @@ const kreweSlice = createSlice({
     },
     sendMessage(
       state,
-      action: PayloadAction<{ threadId: string; text: string; fileSize?: string }>,
+      action: PayloadAction<{
+        threadId: string;
+        text: string;
+        fileSize?: string;
+        attachmentType?: 'image' | 'video' | 'document';
+        attachmentUri?: string;
+        attachmentName?: string;
+      }>,
     ) {
-      const { threadId, text, fileSize } = action.payload;
+      const { threadId, text, fileSize, attachmentType, attachmentUri, attachmentName } =
+        action.payload;
       const thread = state.threads.find((t) => t.id === threadId);
       if (!thread) return;
+      msgSeq += 1;
       thread.messages.push({
-        id: `msg-${Date.now()}`,
+        id: `msg-${Date.now()}-${msgSeq}`,
         mine: true,
         text,
         fileSize,
+        attachmentType,
+        attachmentUri,
+        attachmentName,
         sentAt: 'Just now',
       });
       thread.lastTime = 'Just now';

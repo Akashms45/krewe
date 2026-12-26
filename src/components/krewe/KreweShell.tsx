@@ -1,6 +1,6 @@
 import { type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { kreweColors } from '@/theme';
 
@@ -11,6 +11,7 @@ export interface KreweShellProps {
   nav?: boolean;
   active?: string;
   backgroundColor?: string;
+  footerBackgroundColor?: string;
   scrollable?: boolean;
   stickyFooter?: ReactNode;
   statusBarStyle?: 'light' | 'dark';
@@ -22,11 +23,14 @@ export function KreweShell({
   nav = false,
   active = 'home',
   backgroundColor = kreweColors.canvas,
+  footerBackgroundColor,
   scrollable = true,
   stickyFooter,
   scrollRef,
 }: KreweShellProps) {
-  const bottomPadding = nav ? 112 : stickyFooter ? 108 : 28;
+  const insets = useSafeAreaInsets();
+  const safeBottom = Math.max(insets.bottom, 16);
+  const bottomPadding = nav ? 88 + safeBottom : stickyFooter ? 112 + safeBottom : 24 + safeBottom;
   const isWeb = Platform.OS === 'web';
 
   const content = (
@@ -42,20 +46,29 @@ export function KreweShell({
             contentContainerStyle={{ flexGrow: 1, paddingBottom: bottomPadding }}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
           >
             {children}
           </ScrollView>
         ) : (
-          <View style={{ flex: 1, paddingBottom: nav ? 90 : 0 }}>{children}</View>
+          <View
+            style={{
+              flex: 1,
+              paddingBottom: nav ? 88 + safeBottom : stickyFooter ? 104 + safeBottom : safeBottom,
+            }}
+          >
+            {children}
+          </View>
         )}
 
         {stickyFooter ? (
           <View
-            className="absolute bottom-0 left-0 right-0 z-10 px-6 pb-6 pt-3"
+            className="absolute bottom-0 left-0 right-0 z-10 px-6 pt-3"
             style={{
-              backgroundColor,
-              borderTopWidth: 1,
-              borderTopColor: 'rgba(226, 222, 233, 0.5)',
+              backgroundColor: footerBackgroundColor ?? backgroundColor,
+              paddingBottom: Math.max(insets.bottom, 18),
+              borderTopWidth: footerBackgroundColor ? 1 : 0,
+              borderTopColor: kreweColors.lineLight,
             }}
           >
             {stickyFooter}

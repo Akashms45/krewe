@@ -1,6 +1,13 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
-import { FormField, KreweHeader, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
+import { Pressable, View } from 'react-native';
+import {
+  FormField,
+  KreweHeader,
+  KreweImage,
+  KreweShell,
+  KreweText,
+  PrimaryButton,
+} from '@/components/krewe';
 import { ANANYA_IMAGE } from '@/constants';
 import { showToast, updateProfile, useAppDispatch, useAppSelector } from '@/store';
 
@@ -40,13 +47,12 @@ export function EditProfileScreen() {
       <KreweHeader title="Edit profile" />
 
       <View className="mb-5 mt-2 items-center">
-        <Image
+        <KreweImage
           source={ANANYA_IMAGE}
           style={{ width: 91, height: 91, borderRadius: 45.5, marginBottom: 8 }}
-          resizeMode="cover"
         />
         <Pressable onPress={() => dispatch(showToast({ message: 'Photo updated', tone: 'info' }))}>
-          <KreweText weight="extrabold" className="text-[9px] text-krewe-violet">
+          <KreweText weight="extrabold" className="text-[11px] text-krewe-violet">
             Change photo
           </KreweText>
         </Pressable>

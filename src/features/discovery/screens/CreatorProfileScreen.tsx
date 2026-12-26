@@ -1,5 +1,12 @@
-import { Image, Pressable, View } from 'react-native';
-import { Chip, KreweIcon, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
+import { Pressable, useWindowDimensions, View } from 'react-native';
+import {
+  Chip,
+  KreweIcon,
+  KreweImage,
+  KreweShell,
+  KreweText,
+  PrimaryButton,
+} from '@/components/krewe';
 import { ANANYA_IMAGE } from '@/constants';
 import { selectPost, showToast, toggleSaveCreator, useAppDispatch, useAppSelector } from '@/store';
 import { kreweColors } from '@/theme';
@@ -7,6 +14,11 @@ import { goBackSafe, goToScreen } from '@/utils/navigation';
 
 export function CreatorProfileScreen() {
   const dispatch = useAppDispatch();
+  const { width, height } = useWindowDimensions();
+  const heroHeight = Math.min(
+    395,
+    Math.max(290, Math.round(Math.min(height * 0.46, width * 0.94))),
+  );
   const creators = useAppSelector((state) => state.krewe.creators);
   const selectedId = useAppSelector((state) => state.krewe.selectedCreatorId);
   const savedCreatorIds = useAppSelector((state) => state.krewe.savedCreatorIds);
@@ -20,21 +32,16 @@ export function CreatorProfileScreen() {
   return (
     <KreweShell nav active="search">
       <View
-        className="relative h-[385px] items-center justify-center overflow-hidden"
-        style={{ backgroundColor: creator.color }}
+        className="relative items-center justify-center overflow-hidden"
+        style={{ backgroundColor: creator.color, height: heroHeight }}
       >
         {creator.hasPhoto ? (
-          <Image
-            source={ANANYA_IMAGE}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
-          />
+          <KreweImage source={ANANYA_IMAGE} fill position={{ top: '12%', left: '50%' }} />
         ) : (
           <KreweText weight="extrabold" className="text-[76px] text-krewe-violet/50">
             {creator.initials}
           </KreweText>
         )}
-        <View className="absolute bottom-0 left-0 right-0 top-[45%] bg-[#17132B]/60" />
 
         <View className="absolute left-5 right-5 top-5 z-10 flex-row justify-between">
           <Pressable
@@ -64,14 +71,27 @@ export function CreatorProfileScreen() {
           </Pressable>
         </View>
 
-        <View className="absolute bottom-6 left-6 right-6 z-10">
-          <KreweText weight="extrabold" className="text-[9px] tracking-[1.3px] text-white">
+        <View
+          className="absolute bottom-0 left-0 right-0 z-10 px-6 pb-5 pt-4"
+          style={{ backgroundColor: 'rgba(23, 19, 43, 0.56)' }}
+        >
+          <KreweText
+            weight="extrabold"
+            className="text-[11px] tracking-[1.3px] text-white"
+            numberOfLines={1}
+          >
             {creator.creatorType}
           </KreweText>
-          <KreweText weight="extrabold" className="mt-1.5 text-[32px] tracking-[-1px] text-white">
+          <KreweText
+            weight="extrabold"
+            className="mt-1 text-[29px] tracking-[-1px] text-white"
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+          >
             {creator.name}
           </KreweText>
-          <KreweText className="mt-0.5 text-[11px] text-white/80">
+          <KreweText className="mt-0.5 text-[11px] text-white/80" numberOfLines={1}>
             {creator.handle} · {creator.city}
           </KreweText>
         </View>
@@ -86,13 +106,21 @@ export function CreatorProfileScreen() {
           ].map(([value, label], idx) => (
             <View
               key={label}
-              className="flex-1 items-center"
+              className="min-w-0 flex-1 items-center px-1"
               style={idx < 2 ? { borderRightWidth: 1, borderRightColor: '#E1DDE8' } : undefined}
             >
-              <KreweText weight="extrabold" className="text-[16px]">
+              <KreweText
+                weight="extrabold"
+                className="text-[16px]"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.78}
+              >
                 {value}
               </KreweText>
-              <KreweText className="mt-[3px] text-[8px] text-krewe-muted2">{label}</KreweText>
+              <KreweText className="mt-[3px] text-[10px] text-krewe-muted2" numberOfLines={1}>
+                {label}
+              </KreweText>
             </View>
           ))}
         </View>
@@ -100,7 +128,7 @@ export function CreatorProfileScreen() {
         <KreweText weight="extrabold" className="mb-2 mt-[17px] text-[17px] leading-[24px]">
           {creator.tagline}
         </KreweText>
-        <KreweText className="mb-3.5 text-[11px] leading-[18px] text-krewe-muted">
+        <KreweText className="mb-3.5 text-[11px] leading-[21px] text-krewe-muted">
           {creator.bio}
         </KreweText>
 
@@ -110,11 +138,16 @@ export function CreatorProfileScreen() {
           ))}
         </View>
 
-        <View className="flex-row items-center justify-between pb-3 pt-[22px]">
-          <KreweText weight="extrabold" className="text-[17px] tracking-[-0.4px]">
+        <View className="flex-row items-center justify-between gap-2 pb-3 pt-[22px]">
+          <KreweText
+            weight="extrabold"
+            className="min-w-0 flex-1 text-[17px] tracking-[-0.4px]"
+            numberOfLines={1}
+          >
             Selected work
           </KreweText>
           <Pressable
+            className="shrink-0"
             onPress={() => {
               if (posts[0]) dispatch(selectPost(posts[0].id));
               goToScreen('content');
@@ -134,19 +167,21 @@ export function CreatorProfileScreen() {
                 dispatch(selectPost(post.id));
                 goToScreen('content');
               }}
-              className="h-[115px] justify-end overflow-hidden rounded-[14px] p-[9px]"
+              className="relative h-[118px] min-w-0 justify-end overflow-hidden rounded-[14px]"
               style={{ flex: idx === 0 ? 1.3 : 1, backgroundColor: post.bg }}
             >
               {post.hasPhoto ? (
-                <Image
-                  source={ANANYA_IMAGE}
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                  resizeMode="cover"
-                />
+                <KreweImage source={ANANYA_IMAGE} fill position={{ top: '12%', left: '50%' }} />
               ) : (
-                <KreweText weight="extrabold" className="text-[11px] leading-[13px]">
-                  {post.label}
-                </KreweText>
+                <View className="p-[9px]">
+                  <KreweText
+                    weight="extrabold"
+                    className="text-[11px] leading-[16px]"
+                    numberOfLines={2}
+                  >
+                    {post.label}
+                  </KreweText>
+                </View>
               )}
             </Pressable>
           ))}

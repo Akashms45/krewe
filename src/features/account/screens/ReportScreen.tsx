@@ -49,13 +49,13 @@ export function ReportScreen() {
             <Pressable
               key={option}
               onPress={() => setSelected(option)}
-              className="min-h-[54px] flex-row items-center justify-between border-b border-[#E3DFE8]"
+              className="min-h-[54px] flex-row items-center justify-between gap-3 border-b border-[#E3DFE8] py-2"
             >
-              <KreweText weight="bold" className="text-[11px]">
+              <KreweText weight="bold" className="min-w-0 flex-1 pr-2 text-[12px]">
                 {option}
               </KreweText>
               <View
-                className="h-[19px] w-[19px] rounded-full border-[1.5px]"
+                className="h-[19px] w-[19px] shrink-0 rounded-full border-[1.5px]"
                 style={{
                   borderColor: isSelected ? kreweColors.violet : '#C4BFCE',
                   backgroundColor: isSelected ? kreweColors.violet : 'transparent',

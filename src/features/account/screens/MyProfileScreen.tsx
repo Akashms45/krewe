@@ -1,5 +1,5 @@
-import { Image, Pressable, View } from 'react-native';
-import { KreweHeader, KreweIcon, KreweShell, KreweText } from '@/components/krewe';
+import { Pressable, View } from 'react-native';
+import { KreweHeader, KreweIcon, KreweImage, KreweShell, KreweText } from '@/components/krewe';
 import { ANANYA_IMAGE, type ScreenPath } from '@/constants';
 import { selectCreator, useAppDispatch, useAppSelector } from '@/store';
 import { kreweColors } from '@/theme';
@@ -44,11 +44,11 @@ export function MyProfileScreen() {
         action={
           <Pressable
             onPress={() => goToScreen('settings')}
-            className="h-11 w-11 items-center justify-center rounded-full bg-white"
+            accessibilityRole="button"
+            accessibilityLabel="Open settings"
+            className="h-11 w-11 items-center justify-center rounded-full bg-white active:opacity-80"
           >
-            <KreweText weight="extrabold" className="text-[12px] tracking-[1px]">
-              •••
-            </KreweText>
+            <KreweIcon name="more" size={20} />
           </Pressable>
         }
       />
@@ -64,84 +64,111 @@ export function MyProfileScreen() {
             elevation: 4,
           }}
         >
-          <Image
-            source={ANANYA_IMAGE}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
-          />
+          <KreweImage source={ANANYA_IMAGE} />
         </View>
-        <KreweText weight="extrabold" className="mt-[13px] text-[25px]">
+        <KreweText
+          weight="extrabold"
+          className="mt-[13px] text-center text-[25px]"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+        >
           {profile.name}
         </KreweText>
-        <KreweText className="mb-[9px] mt-0.5 text-[9px] text-krewe-muted2">
+        <KreweText className="mb-[9px] mt-0.5 text-center text-[11px] text-krewe-muted2">
           {profile.handle} · {profile.city.split(',')[0]}
         </KreweText>
         <View className="rounded-full bg-krewe-mint px-2 py-[5px]">
-          <KreweText weight="extrabold" className="text-[8px] text-krewe-mintText">
+          <KreweText weight="extrabold" className="text-[10px] text-krewe-mintText">
             {profile.isLive ? '● LIVE' : '○ DRAFT'}
           </KreweText>
         </View>
       </View>
 
-      <View className="mx-6 mb-3.5 rounded-[20px] bg-krewe-ink p-[15px]">
-        <View className="flex-row justify-between">
-          <KreweText weight="extrabold" className="text-[10px] text-white">
+      <View className="mx-6 mb-3.5 rounded-[20px] bg-krewe-ink p-4">
+        <View className="flex-row items-center justify-between gap-2">
+          <KreweText
+            weight="extrabold"
+            className="min-w-0 flex-1 text-[12px] text-white"
+            style={{ lineHeight: 16 }}
+            numberOfLines={1}
+          >
             Profile strength
           </KreweText>
-          <KreweText weight="bold" className="text-[10px] text-white">
+          <KreweText
+            weight="bold"
+            className="shrink-0 text-[12px] text-white"
+            style={{ lineHeight: 16 }}
+          >
             {strength}%
           </KreweText>
         </View>
-        <View className="my-2.5 h-[5px] w-full overflow-hidden rounded-full bg-krewe-barDark">
+        <View className="my-2.5 h-[6px] w-full overflow-hidden rounded-full bg-krewe-barDark">
           <View className="h-full rounded-full bg-krewe-lime" style={{ width: `${strength}%` }} />
         </View>
-        <KreweText className="text-[8px] text-[#B6B1C2]">
+        <KreweText className="text-[11px] text-[#B6B1C2]" style={{ lineHeight: 15 }}>
           {strength === 100
             ? 'Your profile is complete and stands out.'
             : 'Add one more portfolio piece to reach 100%.'}
         </KreweText>
       </View>
 
-      <View className="mx-6 mb-[15px] rounded-[20px] bg-white px-3.5">
+      <View className="mx-6 mb-4 rounded-[20px] bg-white px-4">
         {mainLinks.map((item, idx) => (
           <Pressable
             key={item.label}
             onPress={item.onPress}
-            className="min-h-[48px] flex-row items-center justify-between"
+            className="min-h-[54px] flex-row items-center justify-between gap-2 py-2 active:opacity-75"
             style={
               idx < mainLinks.length - 1
                 ? { borderBottomWidth: 1, borderBottomColor: kreweColors.lineLight }
                 : undefined
             }
           >
-            <KreweText weight="bold" className="text-[10px]">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px]"
+              style={{ lineHeight: 18 }}
+            >
               {item.label}
             </KreweText>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
         ))}
       </View>
 
-      <KreweText weight="extrabold" className="mx-6 mb-2 mt-5 text-[8px] text-[#9691A3]">
+      <KreweText
+        weight="extrabold"
+        className="mx-6 mb-2 mt-2 text-[10px] tracking-[1px] text-[#9691A3]"
+        style={{ lineHeight: 14 }}
+      >
         ACCOUNT
       </KreweText>
 
-      <View className="mx-6 mb-[15px] rounded-[20px] bg-white px-3.5">
+      <View className="mx-6 mb-4 rounded-[20px] bg-white px-4">
         {accountLinks.map((item, idx) => (
           <Pressable
             key={item.label}
             onPress={() => goToScreen(item.to)}
-            className="min-h-[48px] flex-row items-center justify-between"
+            className="min-h-[54px] flex-row items-center justify-between gap-2 py-2 active:opacity-75"
             style={
               idx < accountLinks.length - 1
                 ? { borderBottomWidth: 1, borderBottomColor: kreweColors.lineLight }
                 : undefined
             }
           >
-            <KreweText weight="bold" className="text-[10px]">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px]"
+              style={{ lineHeight: 18 }}
+            >
               {item.label}
             </KreweText>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
         ))}
       </View>

@@ -1,36 +1,72 @@
-import { Pressable, View } from 'react-native';
-import { KreweShell, KreweText } from '@/components/krewe';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Pressable, View } from 'react-native';
 
+import { KreweShell, KreweText } from '@/components/krewe';
 import { kreweColors } from '@/theme';
-import { goToScreen } from '@/utils/navigation';
+import { replaceScreen } from '@/utils/navigation';
 
 export function SplashScreen() {
+  const [opacity] = useState(() => new Animated.Value(0));
+  const [scale] = useState(() => new Animated.Value(0.96));
+  const hasNavigated = useRef(false);
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 420,
+        useNativeDriver: true,
+      }),
+      Animated.spring(scale, {
+        toValue: 1,
+        tension: 60,
+        friction: 9,
+        useNativeDriver: true,
+      }),
+    ]).start();
+
+    const timer = setTimeout(() => {
+      if (!hasNavigated.current) {
+        hasNavigated.current = true;
+        replaceScreen('onboarding-1');
+      }
+    }, 1800);
+
+    return () => clearTimeout(timer);
+  }, [opacity, scale]);
+
+  const handleContinue = () => {
+    if (!hasNavigated.current) {
+      hasNavigated.current = true;
+      replaceScreen('onboarding-1');
+    }
+  };
+
   return (
     <KreweShell backgroundColor={kreweColors.violet} scrollable={false}>
       <Pressable
-        onPress={() => goToScreen('onboarding-1')}
-        className="flex-1 items-center justify-center"
+        onPress={handleContinue}
+        accessibilityRole="button"
+        accessibilityLabel="Continue to intro"
+        className="flex-1 items-center justify-center px-8"
       >
-        <View
-          className="mb-6 h-[92px] w-[92px] items-center justify-center rounded-[31px] bg-krewe-ink"
-          style={{ transform: [{ rotate: '-7deg' }] }}
-        >
-          <KreweText weight="extrabold" className="text-[42px] text-white">
-            k.
+        <Animated.View className="items-center" style={{ opacity, transform: [{ scale }] }}>
+          <KreweText
+            weight="extrabold"
+            className="text-center text-[56px] tracking-[-2.6px] text-white"
+            style={{ lineHeight: 62 }}
+          >
+            krewe.
           </KreweText>
-        </View>
-        <KreweText weight="extrabold" className="text-[45px] tracking-[-2px] text-white">
-          krewe.
-        </KreweText>
-        <KreweText className="mt-1 text-[12px] tracking-[1.5px] text-white/70">
-          made to be found
-        </KreweText>
-
-        <View className="absolute bottom-9 px-6 py-3">
-          <KreweText weight="bold" className="text-[11px] text-white">
-            Tap to begin
+          <KreweText
+            weight="medium"
+            className="mt-2.5 text-center text-[13px] tracking-[-0.1px] text-white/90"
+            style={{ lineHeight: 19 }}
+          >
+            Find your people. Make good work.
           </KreweText>
-        </View>
+        </Animated.View>
+        <View className="h-10" />
       </Pressable>
     </KreweShell>
   );

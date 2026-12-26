@@ -31,7 +31,7 @@ export function SettingsScreen() {
       <View className="mx-6 mb-5 mt-2">
         <KreweText
           weight="extrabold"
-          className="mb-[7px] ml-[3px] text-[8px] tracking-[1px] text-[#9893A4]"
+          className="mb-[7px] ml-[3px] text-[10px] tracking-[1px] text-[#9893A4]"
         >
           PREFERENCES
         </KreweText>
@@ -44,12 +44,18 @@ export function SettingsScreen() {
           />
           <Pressable
             onPress={cycleLanguage}
-            className="min-h-[53px] flex-row items-center justify-between border-b border-krewe-lineLight px-3.5"
+            className="min-h-[56px] flex-row items-center justify-between gap-2 border-b border-krewe-lineLight px-4 py-2 active:opacity-75"
           >
-            <KreweText weight="bold" className="text-[10px]">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px]"
+              style={{ lineHeight: 18 }}
+            >
               Language · {settings.language}
             </KreweText>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
           <ToggleRow
             label="Visible in discovery"
@@ -64,7 +70,7 @@ export function SettingsScreen() {
       <View className="mx-6 mb-5">
         <KreweText
           weight="extrabold"
-          className="mb-[7px] ml-[3px] text-[8px] tracking-[1px] text-[#9893A4]"
+          className="mb-2 ml-1 text-[10px] tracking-[1px] text-[#9893A4]"
         >
           PRIVACY & SAFETY
         </KreweText>
@@ -76,21 +82,33 @@ export function SettingsScreen() {
           />
           <Pressable
             onPress={() => goToScreen('blocked')}
-            className="min-h-[53px] flex-row items-center justify-between border-b border-krewe-lineLight px-3.5"
+            className="min-h-[56px] flex-row items-center justify-between gap-2 border-b border-krewe-lineLight px-4 py-2 active:opacity-75"
           >
-            <KreweText weight="bold" className="text-[10px]">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px]"
+              style={{ lineHeight: 18 }}
+            >
               Blocked users
             </KreweText>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
           <Pressable
             onPress={() => goToScreen('report')}
-            className="min-h-[53px] flex-row items-center justify-between px-3.5"
+            className="min-h-[56px] flex-row items-center justify-between gap-2 px-4 py-2 active:opacity-75"
           >
-            <KreweText weight="bold" className="text-[10px]">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px]"
+              style={{ lineHeight: 18 }}
+            >
               Report a problem
             </KreweText>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
         </View>
       </View>
@@ -98,31 +116,41 @@ export function SettingsScreen() {
       <View className="mx-6 mb-5">
         <KreweText
           weight="extrabold"
-          className="mb-[7px] ml-[3px] text-[8px] tracking-[1px] text-[#9893A4]"
+          className="mb-2 ml-1 text-[10px] tracking-[1px] text-[#9893A4]"
         >
           ACCOUNT
         </KreweText>
         <View className="overflow-hidden rounded-[18px] bg-white">
           <Pressable
             onPress={() => goToScreen('login')}
-            className="min-h-[53px] flex-row items-center justify-between border-b border-krewe-lineLight px-3.5"
+            className="min-h-[56px] flex-row items-center justify-between gap-2 border-b border-krewe-lineLight px-4 py-2 active:opacity-75"
           >
-            <View>
-              <KreweText weight="bold" className="text-[10px]">
+            <View className="min-w-0 flex-1 pr-2">
+              <KreweText weight="bold" className="text-[13px]" style={{ lineHeight: 18 }}>
                 Mobile number
               </KreweText>
-              <KreweText className="text-[8px] text-krewe-muted2">+91 {phone}</KreweText>
+              <KreweText className="mt-0.5 text-[11px] text-krewe-muted2" numberOfLines={1}>
+                +91 {phone}
+              </KreweText>
             </View>
-            <KreweIcon name="chevron" size={18} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} />
+            </View>
           </Pressable>
           <Pressable
             onPress={() => goToScreen('delete')}
-            className="min-h-[53px] flex-row items-center justify-between px-3.5"
+            className="min-h-[56px] flex-row items-center justify-between gap-2 px-4 py-2 active:opacity-75"
           >
-            <KreweText weight="bold" className="text-[10px] text-krewe-danger">
+            <KreweText
+              weight="bold"
+              className="min-w-0 flex-1 pr-2 text-[13px] text-krewe-danger"
+              style={{ lineHeight: 18 }}
+            >
               Delete account
             </KreweText>
-            <KreweIcon name="chevron" size={18} color={kreweColors.danger} />
+            <View className="shrink-0">
+              <KreweIcon name="chevron" size={18} color={kreweColors.danger} />
+            </View>
           </Pressable>
         </View>
       </View>
@@ -133,14 +161,14 @@ export function SettingsScreen() {
           dispatch(showToast({ message: 'Logged out', tone: 'info' }));
           goToScreen('login');
         }}
-        className="mx-6 mt-1 min-h-[50px] items-center justify-center rounded-full bg-krewe-dangerBg"
+        className="mx-6 mt-1 min-h-[54px] items-center justify-center rounded-full bg-krewe-dangerBg active:opacity-85"
       >
-        <KreweText weight="extrabold" className="text-[10px] text-krewe-danger">
+        <KreweText weight="extrabold" className="text-[13px] text-krewe-danger">
           Log out
         </KreweText>
       </Pressable>
 
-      <KreweText className="mt-3 text-center text-[8px] text-krewe-muted5">
+      <KreweText className="mt-3 text-center text-[11px] text-krewe-muted5">
         krewe. version 1.0
       </KreweText>
     </KreweShell>

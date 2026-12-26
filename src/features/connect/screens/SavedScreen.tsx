@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import {
   CreatorCard,
   KreweHeader,
+  KreweImage,
   KreweShell,
   KreweText,
   SegmentedControl,
@@ -31,7 +32,7 @@ export function SavedScreen() {
         title="Saved"
         action={
           <View className="rounded-full bg-krewe-violetSoft px-[9px] py-1.5">
-            <KreweText weight="extrabold" className="text-[9px] text-krewe-violet">
+            <KreweText weight="extrabold" className="text-[11px] text-krewe-violet">
               {totalSaved}
             </KreweText>
           </View>
@@ -76,23 +77,36 @@ export function SavedScreen() {
                 dispatch(selectPost(post.id));
                 goToScreen('content');
               }}
-              className="relative h-[190px] w-[48.4%] justify-end overflow-hidden rounded-[22px] p-3"
+              className="relative h-[196px] w-[48%] min-w-0 justify-end overflow-hidden rounded-[22px]"
               style={{ backgroundColor: post.bg }}
             >
               {post.hasPhoto ? (
-                <Image
-                  source={ANANYA_IMAGE}
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                  resizeMode="cover"
-                />
+                <KreweImage source={ANANYA_IMAGE} fill position={{ top: '12%', left: '50%' }} />
               ) : null}
-              <View className="absolute bottom-0 left-0 right-0 top-1/2 bg-[#17132B]/55" />
-              <KreweText weight="extrabold" className="z-10 text-[12px] text-white">
-                {post.label}
-              </KreweText>
-              <KreweText className="z-10 mt-0.5 text-[8px] text-white/80" numberOfLines={1}>
-                {post.title}
-              </KreweText>
+              <View
+                className="relative z-10 px-3 pb-3 pt-2.5"
+                style={{
+                  backgroundColor: post.hasPhoto
+                    ? 'rgba(23, 19, 43, 0.56)'
+                    : 'rgba(23, 19, 43, 0.14)',
+                }}
+              >
+                <KreweText
+                  weight="extrabold"
+                  className="text-[12px]"
+                  style={{ color: post.hasPhoto ? '#FFFFFF' : '#17132B' }}
+                  numberOfLines={1}
+                >
+                  {post.label}
+                </KreweText>
+                <KreweText
+                  className="mt-0.5 text-[10px]"
+                  style={{ color: post.hasPhoto ? 'rgba(255, 255, 255, 0.82)' : '#3E3852' }}
+                  numberOfLines={1}
+                >
+                  {post.title}
+                </KreweText>
+              </View>
             </Pressable>
           ))}
         </View>

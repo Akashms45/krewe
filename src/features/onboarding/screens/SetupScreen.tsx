@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
-
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import {
   Chip,
   Eyebrow,
   FormField,
   KreweHeader,
   KreweIcon,
+  KreweImage,
   KreweShell,
   KreweText,
   PrimaryButton,
@@ -42,6 +42,8 @@ export function SetupScreen({
   step: 'setup-basic' | 'setup-type' | 'setup-niche' | 'setup-portfolio';
 }) {
   const dispatch = useAppDispatch();
+  const { width } = useWindowDimensions();
+  const isCompact = width < 360;
   const profile = useAppSelector((state) => state.krewe.profile);
   const [error, setError] = useState('');
 
@@ -124,7 +126,14 @@ export function SetupScreen({
 
       <View className="px-6 pb-[22px]">
         <Eyebrow>{current.eyebrow}</Eyebrow>
-        <KreweText weight="extrabold" className="text-[35px] leading-[37px] tracking-[-1.6px]">
+        <KreweText
+          weight="extrabold"
+          className={
+            isCompact
+              ? 'text-[30px] leading-[33px] tracking-[-1.3px]'
+              : 'text-[35px] leading-[37px] tracking-[-1.6px]'
+          }
+        >
           {current.title}
         </KreweText>
         <KreweText className="mt-3 text-[12px] leading-[19px] text-krewe-muted">
@@ -152,10 +161,9 @@ export function SetupScreen({
             className="relative mx-auto mb-1.5 h-[82px] w-[82px] items-center justify-center overflow-visible rounded-full bg-krewe-violetSoft"
           >
             {profile.hasPhoto ? (
-              <Image
+              <KreweImage
                 source={ANANYA_IMAGE}
                 style={{ width: 82, height: 82, borderRadius: 41 }}
-                resizeMode="cover"
               />
             ) : (
               <KreweText weight="extrabold" className="text-[25px] text-krewe-violet">
@@ -203,7 +211,7 @@ export function SetupScreen({
                   setError('');
                   dispatch(toggleCreatorType(type));
                 }}
-                className="h-[86px] w-[48.5%] justify-between rounded-[20px] border-[1.5px] p-3.5 active:opacity-85"
+                className="min-h-[86px] w-[48%] min-w-0 justify-between rounded-[20px] border-[1.5px] p-3.5 active:opacity-85"
                 style={{
                   backgroundColor: picked ? kreweColors.violet : kreweColors.white,
                   borderColor: picked ? kreweColors.violet : '#E0DCE7',
@@ -211,7 +219,7 @@ export function SetupScreen({
               >
                 <KreweText
                   weight="extrabold"
-                  className="text-[9px]"
+                  className="text-[11px]"
                   style={{ color: picked ? kreweColors.violetMid : kreweColors.muted5 }}
                 >
                   0{idx + 1}
@@ -251,11 +259,11 @@ export function SetupScreen({
             onChangeText={(text) => dispatch(updateProfile({ rate: text.replace(/[^\d]/g, '') }))}
             placeholder="4500"
           />
-          <View className="flex-row justify-between px-1">
-            <KreweText className="text-[9px] text-krewe-muted2">
+          <View className="flex-row flex-wrap items-center justify-between gap-1 px-1">
+            <KreweText className="flex-shrink text-[11px] text-krewe-muted2">
               Typical range for UGC in {profile.city.split(',')[0] || 'your city'}
             </KreweText>
-            <KreweText weight="extrabold" className="text-[9px]">
+            <KreweText weight="extrabold" className="shrink-0 text-[11px]">
               ₹3k – ₹8k
             </KreweText>
           </View>
@@ -277,11 +285,7 @@ export function SetupScreen({
                   style={{ backgroundColor: palette[slot] }}
                 >
                   {slot === 0 ? (
-                    <Image
-                      source={ANANYA_IMAGE}
-                      style={{ width: '100%', height: '100%' }}
-                      resizeMode="cover"
-                    />
+                    <KreweImage source={ANANYA_IMAGE} />
                   ) : (
                     <KreweText weight="extrabold" className="text-[11px]">
                       {labels[slot]}
@@ -298,7 +302,7 @@ export function SetupScreen({
                   className="aspect-square flex-1 items-center justify-center gap-1.5 rounded-[17px] border-[1.5px] border-dashed border-[#CEC9D8] bg-white active:opacity-80"
                 >
                   <KreweIcon name="plus" size={20} color={kreweColors.muted2} />
-                  <KreweText className="text-[9px] text-krewe-muted2">Add work</KreweText>
+                  <KreweText className="text-[11px] text-krewe-muted2">Add work</KreweText>
                 </Pressable>
               );
             })}

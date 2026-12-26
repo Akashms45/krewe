@@ -63,14 +63,14 @@ export function DeleteAccountScreen() {
         <KreweText weight="extrabold" className="text-[34px]">
           Before you go.
         </KreweText>
-        <KreweText className="mt-2 text-center text-[11px] leading-[18px] text-krewe-muted">
+        <KreweText className="mt-2 text-center text-[11px] leading-[21px] text-krewe-muted">
           Deleting your account is permanent. Your profile, posts, messages and saved items will be
           removed after 30 days.
         </KreweText>
       </View>
 
       <View className="mx-6 mt-[22px] rounded-[22px] bg-white p-[17px]">
-        <KreweText weight="extrabold" className="mb-[11px] text-[9px]">
+        <KreweText weight="extrabold" className="mb-[11px] text-[11px]">
           You won’t be able to:
         </KreweText>
         {[
@@ -78,12 +78,17 @@ export function DeleteAccountScreen() {
           'Restore your creator profile',
           'Recover your content or reviews',
         ].map((line) => (
-          <KreweText key={line} className="py-[7px] text-[9px] text-krewe-muted">
-            <KreweText weight="extrabold" className="text-krewe-danger">
-              ×{'  '}
+          <View key={line} className="flex-row items-center gap-2 py-2">
+            <View className="shrink-0">
+              <KreweIcon name="x" size={15} color={kreweColors.danger} />
+            </View>
+            <KreweText
+              className="min-w-0 flex-1 text-[12px] text-krewe-muted"
+              style={{ lineHeight: 17 }}
+            >
+              {line}
             </KreweText>
-            {line}
-          </KreweText>
+          </View>
         ))}
       </View>
     </KreweShell>

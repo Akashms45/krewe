@@ -26,7 +26,7 @@ export function InboxScreen() {
         back={false}
         action={
           <View className="rounded-full bg-krewe-violetSoft px-[9px] py-1.5">
-            <KreweText weight="extrabold" className="text-[9px] text-krewe-violet">
+            <KreweText weight="extrabold" className="text-[11px] text-krewe-violet">
               {unreadCount} new
             </KreweText>
           </View>
@@ -48,32 +48,40 @@ export function InboxScreen() {
               dispatch(selectThread(item.id));
               goToScreen('chat');
             }}
-            className="mx-6 min-h-[77px] flex-row items-center gap-2.5 border-b border-[#E6E2EB]"
+            className="mx-6 min-h-[78px] flex-row items-center gap-3 border-b border-[#E6E2EB] py-3 active:opacity-75"
           >
             <View
-              className="h-[43px] w-[43px] items-center justify-center rounded-[14px]"
+              className="h-11 w-11 shrink-0 items-center justify-center rounded-[14px]"
               style={{ backgroundColor: item.bg }}
             >
-              <KreweText weight="extrabold" className="text-[10px]" style={{ color: item.fg }}>
+              <KreweText weight="extrabold" className="text-[12px]" style={{ color: item.fg }}>
                 {item.initials}
               </KreweText>
             </View>
-            <View className="flex-1">
+            <View className="min-w-0 flex-1 pr-2">
               <KreweText
                 weight="extrabold"
-                className="text-[11px]"
-                style={{ color: item.unread ? kreweColors.violet : kreweColors.ink }}
+                className="text-[13px]"
+                style={{
+                  lineHeight: 18,
+                  color: item.unread ? kreweColors.violet : kreweColors.ink,
+                }}
+                numberOfLines={1}
               >
                 {item.name}
               </KreweText>
-              <KreweText className="mt-1 text-[9px] text-krewe-muted2" numberOfLines={1}>
+              <KreweText
+                className="mt-0.5 text-[12px] text-krewe-muted2"
+                style={{ lineHeight: 16 }}
+                numberOfLines={1}
+              >
                 {lastMsg?.text ?? item.contextMeta}
               </KreweText>
             </View>
-            <View className="items-end">
-              <KreweText className="text-[8px] text-krewe-muted4">{item.lastTime}</KreweText>
+            <View className="shrink-0 items-end">
+              <KreweText className="text-[11px] text-krewe-muted4">{item.lastTime}</KreweText>
               {item.unread ? (
-                <View className="mt-[7px] h-[7px] w-[7px] rounded-full bg-krewe-violet" />
+                <View className="mt-1.5 h-2 w-2 rounded-full bg-krewe-violet" />
               ) : null}
             </View>
           </Pressable>

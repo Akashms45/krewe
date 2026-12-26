@@ -9,12 +9,12 @@ export function AllScreensMap() {
   return (
     <KreweShell>
       <KreweHeader title="Prototype map" />
-      <View className="px-6 pb-[15px] pt-[21px]">
+      <View className="px-6 pb-4 pt-5">
         <Eyebrow>KREWE. MOBILE UI</Eyebrow>
-        <KreweText weight="extrabold" className="text-[40px] leading-[41px] tracking-[-1.9px]">
+        <KreweText weight="extrabold" className="text-[38px] leading-[42px] tracking-[-1.8px]">
           Every flow,{'\n'}one place.
         </KreweText>
-        <KreweText className="mt-[13px] text-[10px] text-krewe-muted2">
+        <KreweText className="mt-3 text-[12px] text-krewe-muted2" style={{ lineHeight: 18 }}>
           40 linked screens · Tap any screen to open it.
         </KreweText>
       </View>
@@ -24,29 +24,39 @@ export function AllScreensMap() {
           <View key={group.title} className="mt-5">
             <KreweText
               weight="extrabold"
-              className="mb-2 text-[10px] tracking-[0.8px] text-krewe-violet"
+              className="mb-2 text-[11px] tracking-[0.8px] text-krewe-violet"
+              style={{ lineHeight: 16 }}
             >
               {group.title}
             </KreweText>
-            <View className="overflow-hidden rounded-[21px] bg-white px-3.5">
+            <View className="overflow-hidden rounded-[21px] bg-white px-4">
               {group.items.map((item, idx) => (
                 <Pressable
                   key={item.path}
                   onPress={() => goToScreen(item.path)}
-                  className="min-h-[48px] flex-row items-center"
+                  className="min-h-[52px] flex-row items-center active:opacity-75"
                   style={
                     idx < group.items.length - 1
                       ? { borderBottomWidth: 1, borderBottomColor: kreweColors.lineLight }
                       : undefined
                   }
                 >
-                  <KreweText weight="extrabold" className="w-7 text-[8px] text-krewe-muted5">
+                  <KreweText
+                    weight="extrabold"
+                    className="w-8 shrink-0 text-[11px] text-krewe-muted5"
+                  >
                     {String(idx + 1).padStart(2, '0')}
                   </KreweText>
-                  <KreweText weight="extrabold" className="flex-1 text-[10px]">
+                  <KreweText
+                    weight="bold"
+                    className="min-w-0 flex-1 pr-2 text-[13px]"
+                    style={{ lineHeight: 18 }}
+                  >
                     {item.label}
                   </KreweText>
-                  <KreweIcon name="chevron" size={17} />
+                  <View className="shrink-0">
+                    <KreweIcon name="chevron" size={18} />
+                  </View>
                 </Pressable>
               ))}
             </View>

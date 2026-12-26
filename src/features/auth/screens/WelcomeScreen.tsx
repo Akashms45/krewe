@@ -1,54 +1,66 @@
-import { Image, Pressable, View } from 'react-native';
-import { Eyebrow, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
+import { useWindowDimensions, View } from 'react-native';
+import { Eyebrow, KreweImage, KreweShell, KreweText, PrimaryButton } from '@/components/krewe';
 import { ANANYA_IMAGE } from '@/constants';
 
 import { kreweColors } from '@/theme';
-import { goToScreen } from '@/utils/navigation';
 
 export function WelcomeScreen() {
+  const { width, height } = useWindowDimensions();
+  const isCompact = width < 360;
+  const artHeight = Math.min(370, Math.max(280, Math.round(height * 0.44)));
+  const outerRing = Math.min(325, Math.round(Math.min(width - 40, artHeight - 36)));
+  const midRing = Math.round(outerRing * 0.82);
+  const innerCircle = Math.round(outerRing * 0.6);
+  const cardWidth = Math.round(outerRing * 0.62);
+  const cardHeight = Math.round(cardWidth * 1.25);
+  const cardTop = Math.round((artHeight - cardHeight) / 2);
+
   return (
     <KreweShell backgroundColor={kreweColors.canvas}>
-      <View className="relative h-[370px] w-full overflow-hidden">
-        <Pressable
-          onPress={() => goToScreen('all-screens')}
-          className="absolute right-[22px] top-3 z-20 min-h-[40px] flex-row items-center gap-2 rounded-full border border-[#DDD9E8] bg-white px-3 active:opacity-80"
-        >
-          <KreweText weight="extrabold" className="text-[11px]">
-            All screens
-          </KreweText>
-          <View className="rounded-full bg-krewe-ink px-1.5 py-[3px]">
-            <KreweText weight="extrabold" className="text-[10px] text-white">
-              40
-            </KreweText>
-          </View>
-        </Pressable>
-
+      <View className="relative w-full overflow-hidden" style={{ height: artHeight }}>
         {/* Orbit rings & lavender circle */}
         <View
-          className="absolute top-8 h-[325px] w-[325px] items-center justify-center rounded-full border border-[#DCD7ED]"
-          style={{ left: '50%', marginLeft: -162.5 }}
+          className="absolute items-center justify-center rounded-full border border-[#DCD7ED]"
+          style={{
+            width: outerRing,
+            height: outerRing,
+            top: Math.round((artHeight - outerRing) / 2),
+            left: '50%',
+            marginLeft: -outerRing / 2,
+          }}
         >
-          <View className="h-[265px] w-[265px] items-center justify-center rounded-full border border-[#E7E3EF]">
-            <View className="h-[193px] w-[193px] rounded-full bg-krewe-violetSoft" />
+          <View
+            className="items-center justify-center rounded-full border border-[#E7E3EF]"
+            style={{ width: midRing, height: midRing }}
+          >
+            <View
+              className="rounded-full bg-krewe-violetSoft"
+              style={{ width: innerCircle, height: innerCircle }}
+            />
           </View>
         </View>
 
         {/* Portrait card */}
         <View
-          className="absolute top-[66px] z-10 h-[252px] w-[202px] overflow-hidden rounded-b-[28px] rounded-t-[100px]"
-          style={{ left: '50%', marginLeft: -101, transform: [{ rotate: '3deg' }] }}
+          className="absolute z-10 overflow-hidden rounded-b-[28px] rounded-t-[100px]"
+          style={{
+            width: cardWidth,
+            height: cardHeight,
+            top: cardTop,
+            left: '50%',
+            marginLeft: -cardWidth / 2,
+            transform: [{ rotate: '3deg' }],
+          }}
         >
-          <Image
-            source={ANANYA_IMAGE}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
-          />
+          <KreweImage source={ANANYA_IMAGE} />
         </View>
 
         {/* Tilted stickers */}
         <View
-          className="absolute left-[25px] top-[132px] z-20 border-2 border-krewe-ink bg-krewe-lime px-[13px] py-[9px]"
+          className="absolute z-20 border-2 border-krewe-ink bg-krewe-lime px-[13px] py-[9px]"
           style={{
+            left: '6%',
+            top: '35%',
             transform: [{ rotate: '-11deg' }],
             shadowColor: kreweColors.ink,
             shadowOffset: { width: 3, height: 3 },
@@ -63,8 +75,10 @@ export function WelcomeScreen() {
         </View>
 
         <View
-          className="absolute right-[17px] top-[205px] z-20 border-2 border-krewe-ink bg-krewe-coral px-[13px] py-[9px]"
+          className="absolute z-20 border-2 border-krewe-ink bg-krewe-coral px-[13px] py-[9px]"
           style={{
+            right: '4%',
+            top: '54%',
             transform: [{ rotate: '9deg' }],
             shadowColor: kreweColors.ink,
             shadowOffset: { width: 3, height: 3 },
@@ -79,8 +93,9 @@ export function WelcomeScreen() {
         </View>
 
         <View
-          className="absolute bottom-[22px] left-[35px] z-20 border-2 border-krewe-ink bg-white px-[13px] py-[9px]"
+          className="absolute bottom-[18px] z-20 border-2 border-krewe-ink bg-white px-[13px] py-[9px]"
           style={{
+            left: '9%',
             transform: [{ rotate: '5deg' }],
             shadowColor: kreweColors.ink,
             shadowOffset: { width: 3, height: 3 },
@@ -97,11 +112,22 @@ export function WelcomeScreen() {
 
       <View className="px-6 pb-5 pt-[18px]">
         <Eyebrow>DISCOVER · CREATE · CONNECT</Eyebrow>
-        <KreweText weight="extrabold" className="text-[45px] leading-[46px] tracking-[-2.2px]">
+        <KreweText
+          weight="extrabold"
+          className={
+            isCompact
+              ? 'text-[38px] leading-[40px] tracking-[-1.8px]'
+              : 'text-[45px] leading-[46px] tracking-[-2.2px]'
+          }
+        >
           Find your{'\n'}
           <KreweText
             weight="extrabold"
-            className="text-[45px] leading-[46px] tracking-[-2.2px] text-krewe-violet"
+            className={
+              isCompact
+                ? 'text-[38px] leading-[40px] tracking-[-1.8px] text-krewe-violet'
+                : 'text-[45px] leading-[46px] tracking-[-2.2px] text-krewe-violet'
+            }
           >
             people.
           </KreweText>
@@ -110,7 +136,10 @@ export function WelcomeScreen() {
           Discover creators. Share your work.{'\n'}One profile does both.
         </KreweText>
         <PrimaryButton to="login">Get started</PrimaryButton>
-        <KreweText className="mt-3.5 text-center text-[9px] text-[#8A8698]">
+        <KreweText
+          className="mt-3.5 text-center text-[11px] text-[#8A8698]"
+          style={{ lineHeight: 16 }}
+        >
           By continuing, you agree to our Terms & Privacy Policy.
         </KreweText>
       </View>

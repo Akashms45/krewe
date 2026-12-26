@@ -161,11 +161,11 @@ export function FiltersScreen() {
         </View>
 
         <View className="border-b border-krewe-line py-[15px]">
-          <View className="mb-3 flex-row items-center justify-between">
+          <View className="mb-3 flex-row flex-wrap items-center justify-between gap-2">
             <KreweText weight="extrabold" className="text-[13px]">
               Budget per post
             </KreweText>
-            <KreweText weight="extrabold" className="text-[12px] text-krewe-violet">
+            <KreweText weight="extrabold" className="shrink-0 text-[12px] text-krewe-violet">
               Up to ₹{filters.maxBudget.toLocaleString('en-IN')}
             </KreweText>
           </View>
@@ -182,7 +182,7 @@ export function FiltersScreen() {
               <Pressable
                 key={amount}
                 onPress={() => dispatch(updateFilters({ maxBudget: amount }))}
-                className="flex-1 items-center rounded-full border py-1.5"
+                className="min-h-[34px] min-w-0 flex-1 items-center justify-center rounded-full border px-1 py-1.5"
                 style={{
                   backgroundColor:
                     filters.maxBudget === amount ? kreweColors.violet : kreweColors.white,
@@ -191,7 +191,10 @@ export function FiltersScreen() {
               >
                 <KreweText
                   weight="bold"
-                  className="text-[9px]"
+                  className="text-[11px]"
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.78}
                   style={{
                     color: filters.maxBudget === amount ? kreweColors.white : kreweColors.muted,
                   }}
